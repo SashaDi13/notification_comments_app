@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+
+@layer components {
+    .main-container {
+        @apply container mx-auto mt-28 px-5 flex relative;
+    }
+
+    .header-container {
+        @apply bg-white shadow p-4 flex justify-center items-center fixed w-full h-max top-0;
+    }
+
+    .flash-message {
+        @apply absolute top-16 right-5 bg-green-500 text-white px-4 py-2 rounded shadow h-max w-max;
+    }
+}

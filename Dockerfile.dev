@@ -1,0 +1,23 @@
+FROM ruby:3.3
+
+WORKDIR /rails
+
+RUN apt-get update -qq && \
+    apt-get install -y build-essential libpq-dev libc6 postgresql-client git && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+COPY . .
+
+ENV RAILS_ENV=development
+ENV TAILWIND_DISABLE_WATCHMAN=1
+
+EXPOSE 3000
+
+CMD bash -c "\
+  rm -f tmp/pids/server.pid && \
+  bin/rails db:prepare && \
+  bin/rails tailwindcss:build && \
+  bin/rails server -b 0.0.0.0"

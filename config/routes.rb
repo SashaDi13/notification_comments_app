@@ -17,4 +17,6 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :comments, expect: [:index, :show]
+
+  resources :notifications, only: [:index, :update]
 end

@@ -25,6 +25,7 @@ RSpec.describe Comment, type: :model do
 
   describe "associations" do
     it { is_expected.to belong_to(:user) }
+    it { is_expected.to have_many(:notifications) }
   end
 
   describe "validations" do
@@ -36,7 +37,10 @@ RSpec.describe Comment, type: :model do
       older = create(:comment, updated_at: 2.days.ago)
       newer = create(:comment, updated_at: 1.day.ago)
 
-      expect(Comment.ordered).to eq([newer, older])
+      result = Comment.ordered.to_a
+
+      expect(result.first).to eq(newer)
+      expect(result.last).to eq(older)
     end
   end
 end

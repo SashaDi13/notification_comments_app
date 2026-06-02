@@ -7,14 +7,9 @@ class CommentsController < ApplicationController
   end
 
   def create
-    @comment = current_user.comments.build(comment_params)
+    @comment = CommentCreatorService.call(user: current_user, params: comment_params)
 
-    if @comment.save
-      NotificationCreatorJob.perform_later(@comment.id)
-      flash.now[:notice] = "Comment was successfully created."
-    else
-      flash.now[:alert] = "Failed to create comment."
-    end
+    flash_for(@comment)
 
     respond_to do |format|
       format.turbo_stream
@@ -26,6 +21,7 @@ class CommentsController < ApplicationController
 
   def update
     if @comment.update(comment_params)
+      NotificationCreatorJob.perform_later(@comment.id)
       flash.now[:notice] = "Comment was successfully updated."
     else
       flash.now[:alert] = "Failed to update comment."
@@ -59,8 +55,16 @@ class CommentsController < ApplicationController
 
     head :forbidden
   end
-  
+
   def comment_params
     params.require(:comment).permit(:content)
+  end
+
+  def flash_for(comment)
+    if comment.persisted?
+      flash.now[:notice] = "Comment was successfully created."
+    else
+      flash.now[:alert] = "Failed to create comment."
+    end
   end
 end

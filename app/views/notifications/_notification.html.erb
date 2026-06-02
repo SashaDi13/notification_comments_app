@@ -1,0 +1,32 @@
+<div class="<%= "opacity-50" if notification.read? %> w-full border border-gray-300 mb-2 p-5 shadow-sm"
+    data-controller="comment-toggle">
+
+    <div class="flex justify-between items-start gap-3 mb-4">
+        <p class="text-sm text-gray-500">
+        <strong><%= notification.sender.username %></strong>
+        mentioned you in a comment
+        </p>
+    </div>
+
+    <div class="mb-3">
+        <p data-comment-toggle-target="content"
+            class="hidden text-gray-900 whitespace-pre-wrap transition-all">
+        <%= notification.comment.content %>
+        </p>
+
+        <button type="button"
+                data-action="click->comment-toggle#toggle"
+                class="text-blue-600 hover:text-blue-800 text-sm font-medium mt-2">
+        View comment
+        </button>
+    </div>
+
+    <div class="flex justify-end gap-2">
+        <% unless notification.read? %>
+        <%= button_to "Mark as read",
+                notification_path(notification),
+                method: :patch,
+                class: "btn gray-btn" %>
+        <% end %>
+    </div>
+</div>

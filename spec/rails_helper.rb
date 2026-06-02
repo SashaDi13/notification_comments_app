@@ -21,6 +21,7 @@ end
 RSpec.configure do |config|
   config.include FactoryBot::Syntax::Methods
   config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include Rails.application.routes.url_helpers
 
   config.fixture_paths = [
     Rails.root.join("spec/fixtures")

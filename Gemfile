@@ -35,7 +35,8 @@ gem "kaminari"
 gem "foreman"
 gem "inline_svg"
 
-gem "shoulda-matchers"
+gem "meilisearch-rails"
+
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -50,6 +51,7 @@ group :development, :test do
   gem "annotaterb"
   gem 'factory_bot_rails'
   gem 'faker'
+  gem "shoulda-matchers"
 end
 
 group :development do

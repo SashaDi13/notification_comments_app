@@ -20,13 +20,15 @@ RSpec.describe "Comments", type: :request do
     it "responds with turbo stream when requested" do
       post comments_path,
            params: { comment: { content: "Hello world" } },
-           headers: { "Accept" => "text/vnd.turbo-stream.html" }
+           headers: { "ACCEPT" => "text/vnd.turbo-stream.html" }
 
       expect(response.media_type).to eq("text/vnd.turbo-stream.html")
     end
 
     it "redirects HTML request" do
-      post comments_path, params: { comment: { content: "Hello world" } }
+      post comments_path, params: {
+        comment: { content: "Hello world" }
+      }
 
       expect(response).to have_http_status(:redirect)
     end
@@ -38,7 +40,7 @@ RSpec.describe "Comments", type: :request do
         }
       end.not_to change(Comment, :count)
 
-      expect(response).to have_http_status(:ok).or have_http_status(:redirect)
+      expect(response).to have_http_status(:redirect).or have_http_status(:ok)
     end
   end
 
@@ -68,6 +70,7 @@ RSpec.describe "Comments", type: :request do
       }
 
       expect(response).to have_http_status(:forbidden)
+      expect(other_comment.reload.content).not_to eq("Hacked!")
     end
   end
 
@@ -82,7 +85,7 @@ RSpec.describe "Comments", type: :request do
 
     it "responds with turbo stream when requested" do
       delete comment_path(comment),
-             headers: { "Accept" => "text/vnd.turbo-stream.html" }
+             headers: { "ACCEPT" => "text/vnd.turbo-stream.html" }
 
       expect(response.media_type).to eq("text/vnd.turbo-stream.html")
     end

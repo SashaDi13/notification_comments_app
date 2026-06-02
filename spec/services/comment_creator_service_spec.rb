@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe CommentCreatorService do
   include ActiveJob::TestHelper
 
-  let(:user) { create(:user) }
+  let!(:user) { create(:user) }
 
   describe ".call" do
     context "with valid params" do

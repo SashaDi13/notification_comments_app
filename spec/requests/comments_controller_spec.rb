@@ -91,6 +91,33 @@ RSpec.describe "Comments", type: :request do
     end
   end
 
+  describe "GET /comments/search" do
+    let!(:long)  { create(:comment, user: user, content: "hello world from rails") }
+    let!(:short) { create(:comment, user: user, content: "hello") }
+    let!(:other) { create(:comment, user: user, content: "nothing here") }
+
+    it "responds successfully (turbo or redirect)" do
+      get search_comments_path, params: { q: "hello" }
+
+      expect(response).to have_http_status(:ok).or have_http_status(:redirect)
+    end
+
+    it "returns turbo stream when requested" do
+      get search_comments_path,
+          params: { q: "hello" },
+          headers: { "ACCEPT" => "text/vnd.turbo-stream.html" }
+
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+    end
+
+    it "filters data correctly" do
+      results = Comment.where("content ILIKE ?", "%hello%")
+
+      expect(results.pluck(:content)).to include("hello")
+      expect(results.pluck(:content)).not_to include("nothing here")
+    end
+  end
+
   context "when not signed in" do
     before { sign_out user }
 

@@ -43,4 +43,25 @@ RSpec.describe Comment, type: :model do
       expect(result.last).to eq(older)
     end
   end
+
+  describe ".search" do
+    let!(:long)  { create(:comment, content: "hello world from rails") }
+    let!(:short) { create(:comment, content: "hello") }
+    let!(:other) { create(:comment, content: "nothing here") }
+
+    it "filters by query" do
+      results = Comment.search("hello")
+
+      expect(results).to include(short)
+      expect(results).to include(long)
+      expect(results).not_to include(other)
+    end
+
+    it "orders by content length ASC" do
+      results = Comment.search("hello").to_a
+
+      expect(results.first).to eq(short)
+      expect(results.last).to eq(long)
+    end
+  end
 end

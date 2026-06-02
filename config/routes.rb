@@ -16,7 +16,11 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
-  resources :comments, expect: [:index, :show]
+  resources :comments, expect: [:index, :show] do 
+    collection do
+      get :search
+    end
+  end
 
   resources :notifications, only: [:index, :update]
 end

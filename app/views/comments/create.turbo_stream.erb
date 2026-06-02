@@ -14,6 +14,4 @@
   <%= render "shared/flash" %>
 <% end %>
 
-<%= turbo_stream.update "comments_empty" do %>
-    <p></p>
-<% end %>
+<%= turbo_stream.remove "comments_empty" %>

@@ -46,6 +46,19 @@ class CommentsController < ApplicationController
     end
   end
 
+  def search
+    query = params[:q]
+
+    @comments = Comment
+                .where("content ILIKE ?", "%#{query}%")
+                .order(Arel.sql("LENGTH(content) ASC"))
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path }
+    end
+  end
+
   private
 
   def set_comment

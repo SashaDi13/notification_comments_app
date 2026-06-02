@@ -110,7 +110,7 @@ Style/SymbolArray:
 Layout/LineLength:
   Max: 154
 
-Metrics\BlockLength:
+Metrics/BlockLength:
   Max: 120
   Exclude:
     - "spec/**/*"

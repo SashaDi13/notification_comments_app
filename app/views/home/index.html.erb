@@ -2,6 +2,23 @@
     <div class="container text-center">
         <h2 class="text-2xl font-bold mb-4">Comments</h2>
 
+        <div class="w-full max-w-md mx-auto mb-6">
+            <%= form_with url: search_comments_path,
+                            method: :get,
+                            data: { turbo_stream: true },
+                            class: "flex gap-2 items-center" do |f| %>
+
+                <%= f.text_field :q,
+                    placeholder: "Search comments...",
+                    class: "flex-1 px-4 py-2 border border-gray-300 rounded-lg
+                            focus:outline-none focus:ring-2 focus:ring-blue-400" %>
+
+                <%= f.submit "Search",
+                    class: "px-4 py-2 bg-blue-600 text-white rounded-lg
+                            hover:bg-blue-700 transition" %>
+            <% end %>
+        </div>
+
         <%= render "comments/comments", comments: @comments %>
     </div>
 <% else %>

@@ -77,6 +77,15 @@ jobs:
         ports:
           - 5432:5432
         options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
+      
+      meilisearch:
+        image: getmeili/meilisearch:v1.7
+        env:
+          MEILISEARCH_URL: http://meilisearch:7700
+          MEILISEARCH_API_KEY: masterKey
+        ports:
+          - 7700:7700
+        options: --health-cmd="curl -f http://localhost:7700/health || exit 1" --health-interval=10s --health-timeout=5s --health-retries=3
 
     steps:
       - name: Install packages
@@ -90,13 +99,20 @@ jobs:
         with:
           bundler-cache: true
       
-      - name: Build Tailwind
-        run: bundle exec rails tailwindcss:build
+      - name: Build assets
+        run: bundle exec rails assets:precompile
+        env:
+          RAILS_ENV: test
+          MEILISEARCH_URL: http://localhost:7700
+          MEILISEARCH_API_KEY: masterKey
 
       - name: Run RSpec tests
         env:
-          RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+          env:
+            RAILS_ENV: test
+            DATABASE_URL: postgres://postgres:postgres@localhost:5432
+            MEILISEARCH_URL: http://localhost:7700
+            MEILISEARCH_API_KEY: masterKey
         run: |
           bundle exec rails db:create db:schema:load
           bundle exec rspec --fail-fast

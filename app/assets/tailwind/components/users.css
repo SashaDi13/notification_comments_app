@@ -1,0 +1,17 @@
+@layer components {
+    .login-container {
+        @apply w-full md:w-auto md:max-w-4xl mx-auto md:mt-10 p-6 bg-white rounded shadow-md;
+    }
+
+    .login-header {
+        @apply text-2xl font-bold mb-6 text-center;
+    }
+
+    .label-input {
+        @apply block text-sm font-medium text-gray-700 mb-1;
+    }
+
+    .field-input {
+        @apply w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300;
+    }
+}

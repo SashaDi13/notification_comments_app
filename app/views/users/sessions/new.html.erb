@@ -1,0 +1,21 @@
+<div class="login-container">
+  <h2 class="login-header">Sign in to your account</h2>
+
+  <div class="mt-10 card-container">
+    <%= render "users/shared/error_messages", resource: resource %>
+
+    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-6" }) do |f| %>
+      <%= f.input :email, required: false, wrapper_html: { class: "mb-4" }, autofocus: true, label_html: { class: "label-input" }, input_html: { class: "field-input" } %>
+
+      <%= f.input :password, required: false, wrapper_html: { class: "mb-4" }, autocomplete: "current-password", label_html: { class: "label-input" }, input_html: { class: "field-input" } %>
+
+      <% if devise_mapping.rememberable? %>
+        <%= f.input :remember_me, as: :boolean, label: "Remember me", wrapper: :boolean, label_html: { class: "text-sm text-gray-900" }, input_html: { class: "h-4 w-4 rounded border-gray-300 text-indigo-600" } %>
+      <% end %>
+
+      <%= f.button :submit, "Sign in", class: "btn blue-btn" %>
+    <% end %>
+    
+    <%= render "users/shared/links" %>
+  </div>
+</div>

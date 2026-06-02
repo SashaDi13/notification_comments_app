@@ -1,0 +1,27 @@
+@theme {
+
+    /* Animation */
+    --animate-show: show 500ms linear;
+
+    @keyframes show {
+        from {
+            right: -24rem;
+        }
+
+        to {
+            right: 0.25rem;
+        }
+    }
+
+    --animate-hide: hide 500ms linear;
+
+    @keyframes hide {
+        from {
+            right: 0.25rem;
+        }
+
+        to {
+            right: -24rem;
+        }
+    }
+}

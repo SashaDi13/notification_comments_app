@@ -1,0 +1,21 @@
+<div class="login-container">
+  <h2 class="login-header">Sign up for an account</h2>
+
+  <div class="mt-10 card-container">
+    <%= render "users/shared/error_messages", resource: resource %>
+
+    <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-6" }) do |f| %>
+      <%= f.input :name, required: false, wrapper_html: { class: "mb-4" }, autofocus: true, label_html: { class: "label-input" }, input_html: { class: "field-input" }  %>
+
+      <%= f.input :email, required: false, wrapper_html: { class: "mb-4" }, label_html: { class: "label-input" }, input_html: { class: "field-input" } %>
+
+      <%= f.input :password, required: false, wrapper_html: { class: "mb-4" }, hint: (@minimum_password_length ? "Minimum #{@minimum_password_length} characters" : nil), label_html: { class: "label-input" }, input_html: { autocomplete: "new-password", class: "field-input" } %>
+
+      <%= f.input :password_confirmation, required: false, wrapper_html: { class: "mb-4" }, label_html: { class: "label-input" }, input_html: { autocomplete: "new-password", class: "field-input" } %>
+
+      <%= f.button :submit, "Sign up", class: "btn blue-btn" %>
+    <% end %>
+
+    <%= render "users/shared/links" %>
+  </div>
+</div>

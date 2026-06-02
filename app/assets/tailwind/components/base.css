@@ -1,0 +1,52 @@
+@layer components {
+
+    body {
+        @apply bg-gray-100 text-gray-900 font-sans;
+    }
+
+    /* CONTAINERS */
+
+    .main-container {
+        @apply container mx-auto mt-16 md:px-5 flex relative;
+    }
+
+    .header-container {
+        @apply bg-white shadow p-4 fixed w-full h-max top-0 z-10;
+    }
+
+    .fluid-container {
+        @apply flex justify-between items-center max-w-7xl mx-auto;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+        @apply text-sm font-semibold px-3 py-1 rounded shadow-sm;
+    }
+
+    .gray-btn {
+        @apply text-gray-700 bg-gray-200 hover:bg-gray-300 hover:text-gray-800 active:bg-gray-300 active:text-gray-800;
+    }
+
+    .blue-btn {
+        @apply text-blue-700 bg-blue-200 hover:bg-blue-300 hover:text-blue-800 active:bg-blue-300 active:text-blue-800;
+    }
+
+    /* FLASH MESSAGES */
+
+    .flash-container {
+        @apply absolute right-5 z-20 top-5 opacity-85 h-max;
+    }
+
+    .flash {
+        @apply text-white px-4 py-2 rounded shadow max-w-full;
+    }
+
+    .alert-flash {
+        @apply bg-red-500;
+    }
+
+    .notice-flash {
+        @apply bg-green-500;
+    }
+}

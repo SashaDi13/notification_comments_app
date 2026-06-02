@@ -1,5 +1,5 @@
 <% if flash.any? %>
-    <div id="flash" class="flash-container animate-show" data-controller="flash">
+    <div class="flash-container">
         <% flash.each do |key, message| %>
             <div class="flash <%= key %>-flash"><%= message %></div>
         <% end %>

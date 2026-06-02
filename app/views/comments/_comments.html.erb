@@ -1,0 +1,17 @@
+<div id="comments_list" class="comments-container">
+    <%= render comments %>
+</div>
+
+<div id="comments_empty" class="mb-4">
+  <% if @comments.empty? %>
+    <p>You don't have any comments yet.</p>
+  <% end %>
+</div>
+
+<div id="comments_pagination">
+    <%= render "shared/pagination", objects: @comments %>
+</div>
+
+<%= turbo_frame_tag "new_comment" do %>
+  <%= render "comments/form", comment: Comment.new %>
+<% end %>

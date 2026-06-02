@@ -4,7 +4,7 @@
 
         <nav class="flex items-center space-x-4">
             <% if user_signed_in? %>
-                <span class="text-sm text-gray-500"><%= current_user.name %></span>
+                <span class="text-sm text-blue-500 font-extrabold capitalize"><%= current_user.name %></span>
                 <%= link_to "Log out", destroy_user_session_path, data: { turbo_method: :delete }, class: "btn blue-btn" %>
             <% else %>
                 <%= link_to "Log in", new_user_session_path, class: "btn gray-btn" %>

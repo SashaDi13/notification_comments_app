@@ -17,7 +17,9 @@
     <%= render "shared/header" %>
 
     <main class="main-container">
-      <%= render "shared/flash" %>
+      <div id="flash" class="animate-show" data-controller="flash">
+        <%= render "shared/flash" %>
+      </div>
 
       <%= yield %>
     </main>

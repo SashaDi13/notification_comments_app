@@ -1,0 +1,11 @@
+<%= turbo_stream.remove dom_id(@comment) %>
+
+<%= turbo_stream.replace "flash" do %>
+  <%= render "shared/flash" %>
+<% end %>
+
+<%= turbo_stream.replace "comments_empty" do %>
+  <% if @comments.nil? || @comment.present? %>
+    <p>You don't have any comments yet.</p>
+  <% end %>
+<% end %>

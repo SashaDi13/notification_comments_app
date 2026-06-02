@@ -33,6 +33,9 @@ gem "ransack"
 gem "kaminari"
 
 gem "foreman"
+gem "inline_svg"
+
+gem "shoulda-matchers"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

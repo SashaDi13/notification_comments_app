@@ -1,0 +1,5 @@
+<% if objects.respond_to?(:total_count) && objects.respond_to?(:limit_value) && objects.total_count > objects.limit_value %>
+  <% if respond_to?(:paginate) %>
+    <%= paginate objects %>
+  <% end %>
+<% end %>

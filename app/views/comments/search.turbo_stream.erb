@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "comments_list" do %>
+  <%= render @comments %>
+<% end %>
+
+<%= turbo_stream.replace "comments_pagination" do %>
+  <%= render "shared/pagination", objects: @comments %>
+<% end %>

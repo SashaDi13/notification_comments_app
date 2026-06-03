@@ -4,8 +4,20 @@
 
         <nav class="flex items-center space-x-4">
             <% if user_signed_in? %>
-                <span class="text-sm text-gray-500"><%= current_user.name %></span>
-                <%= link_to "Log out", destroy_user_session_path, data: { turbo_method: :delete }, class: "btn blue-btn" %>
+                <span class="text-sm text-blue-500 font-extrabold"><%= current_user.username %></span>
+                <%= link_to root_path, class: "group" do %>
+                    <%= inline_svg_tag "comment-icon.svg", class: "icon-image" %>
+                <% end %>
+                <%= link_to notifications_path, class: "group" do %>
+                    <% if current_user.received_notifications.unreaded.any? %>
+                        <%= inline_svg_tag "unread-bell-icon.svg", class: "icon-image" %>
+                    <% else %>
+                        <%= inline_svg_tag "bell-icon.svg", class: "icon-image" %>
+                    <% end %>
+                <% end %>
+                <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "group" do %>
+                    <%= inline_svg_tag "logout-icon.svg", class: "icon-image" %>
+                <% end %>
             <% else %>
                 <%= link_to "Log in", new_user_session_path, class: "btn gray-btn" %>
                 <% if defined?(Devise) && Devise.mappings[:user].registerable? %>

@@ -109,3 +109,8 @@ Style/SymbolArray:
 # URISchemes: http, https
 Layout/LineLength:
   Max: 154
+
+Metrics/BlockLength:
+  Max: 120
+  Exclude:
+    - "spec/**/*"

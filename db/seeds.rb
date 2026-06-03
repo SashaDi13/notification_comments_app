@@ -8,4 +8,8 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-FactoryBot.create_list(:user, 5)
+users = FactoryBot.create_list(:user, 5)
+
+users.each do |user|
+  FactoryBot.create_list(:comment, user: user)
+end

@@ -1,0 +1,9 @@
+<div class="container text-center">
+    <div class="comments-container">
+        <h1 class="text-2xl font-bold mb-4">Notifications</h1>
+
+        <% @notifications.each do |notification| %>
+            <%= render "notifications/notification", notification: notification %>
+        <% end %>
+    </div>
+</div>

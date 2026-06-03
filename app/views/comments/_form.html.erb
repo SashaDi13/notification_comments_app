@@ -1,0 +1,25 @@
+<div class="w-full flex justify-center">
+    <%= simple_form_for(comment, html: { class: "max-w-3xl flex align-items-center w-full flex-col" }) do |f| %>
+        <% if comment.errors.any? %>
+        <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md">
+            <h2><%= pluralize(comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
+
+            <ul class="list-disc ml-6 mt-2">
+            <% comment.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+            <% end %>
+            </ul>
+        </div>
+        <% end %>
+
+        <%= f.input :content, label: false,
+                        as: :text,
+                        required: false,
+                        wrapper_html: { class: "mb-4" },
+                        input_html: { rows: 6, class: "field-input" } %>
+
+        <div>
+        <%= f.button :submit, comment.persisted? ? "Update comment" : "Leave a comment", class: "btn blue-btn mb-5" %>
+        </div>
+    <% end %>
+</div>

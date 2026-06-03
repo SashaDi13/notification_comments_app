@@ -1,0 +1,17 @@
+<%= turbo_stream.prepend "comments_list",
+  partial: "comments/comment",
+  locals: { comment: @comment } %>
+
+<%= turbo_stream.replace "new_comment" do %>
+  <%= render "comments/form", comment: Comment.new %>
+<% end %>
+
+<%= turbo_stream.replace "comments_pagination" do %>
+  <%= render "shared/pagination", objects: @comments %>
+<% end %>
+
+<%= turbo_stream.replace "flash" do %>
+  <%= render "shared/flash" %>
+<% end %>
+
+<%= turbo_stream.remove "comments_empty" %>

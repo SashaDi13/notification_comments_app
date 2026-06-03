@@ -17,7 +17,7 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Comment < ApplicationRecord
-  include MeiliSearch::Rails
+  include Meilisearch::Rails
 
   belongs_to :user
   has_many :notifications
@@ -30,8 +30,12 @@ class Comment < ApplicationRecord
       .order(Arel.sql("LENGTH(content) ASC"))
   }
 
-  meilisearch do
-    attribute :content
-    searchable_attributes [:content]
+  unless Rails.env.test?
+    include Meilisearch::Rails
+
+    meilisearch do
+      attribute :content
+      searchable_attributes [:content]
+    end
   end
 end
